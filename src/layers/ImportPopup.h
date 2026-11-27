@@ -1,10 +1,16 @@
+#pragma once
+
+#include <Geode/Geode.hpp>
+#include <Geode/ui/Popup.hpp>
 #include <Geode/ui/TextInput.hpp>
+#include <Geode/utils/async.hpp>
+#include <Geode/utils/file.hpp>
 #include <matjson.hpp>
 #include <sstream>
 
 using namespace geode::prelude;
 
-class ImportPopup : public geode::Popup<cocos2d::CCArray*>, TextInputDelegate {
+class ImportPopup : public geode::Popup<cocos2d::CCArray*> {
 protected:
     int m_zOrder = 0;
     int m_objsCount = 0;
@@ -19,14 +25,14 @@ protected:
     static constexpr int m_CircleId = 497;
     static constexpr int m_SquareId = 495;
     const std::set<int> m_squareTypes = {0, 1, 2};
-    const std::set<int> m_validTypes = {5, 3, 4, 32, 8, 16}; // 0, 1, 2
+    const std::set<int> m_validTypes = {5, 3, 4, 32, 8, 16};
     static constexpr CCSize m_popupSize = CCSize(385.f, 245.f);
-    EventListener<Task<Result<std::filesystem::path>>> m_pickListener;
 protected:
     void parseAndPlace();
     void importJSON(cocos2d::CCObject* sender);
     void checkAlert(cocos2d::CCObject* sender);
-    void textChanged(CCTextInputNode *p0) override;
+    void onDrawScaleChanged(std::string const& text);
+    void onZLayerChanged(std::string const& text);
     bool setup(cocos2d::CCArray* selectedObj) override;
     void rgbToHsv(float fR, float fG, float fB, float& fH, float& fS, float& fV);
 public:
