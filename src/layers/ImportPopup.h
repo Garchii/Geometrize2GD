@@ -10,7 +10,7 @@
 
 using namespace geode::prelude;
 
-class ImportPopup : public geode::Popup<cocos2d::CCArray*> {
+class ImportPopup : public geode::Popup {
 protected:
     int m_zOrder = 0;
     int m_objsCount = 0;
@@ -33,7 +33,7 @@ protected:
     void checkAlert(cocos2d::CCObject* sender);
     void onDrawScaleChanged(std::string const& text);
     void onZLayerChanged(std::string const& text);
-    bool setup(cocos2d::CCArray* selectedObj) override;
+    bool init(cocos2d::CCArray* selectedObj);
     void rgbToHsv(float fR, float fG, float fB, float& fH, float& fS, float& fV);
 public:
     static ImportPopup* create(cocos2d::CCArray* selectedObj);
