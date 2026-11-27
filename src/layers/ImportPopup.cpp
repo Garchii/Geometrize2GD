@@ -2,7 +2,7 @@
 
 ImportPopup* ImportPopup::create(CCArray* selectedObj) {
     ImportPopup* ret = new ImportPopup();
-    if (ret && ret->initAnchored(385.f, 245.f, selectedObj)) {
+    if (ret && ret->init(selectedObj)) {
         ret->autorelease();
     } else {
         delete ret;
@@ -11,8 +11,12 @@ ImportPopup* ImportPopup::create(CCArray* selectedObj) {
     return ret;
 }
 
-// Setups the layer
-bool ImportPopup::setup(CCArray* selectedObj) {
+// Geode 6: Popup больше не шаблон, вся настройка живёт в init
+bool ImportPopup::init(CCArray* selectedObj) {
+    if (!Popup::init(385.f, 245.f)) {
+        return false;
+    }
+
     this->m_centerObj = CCArrayExt<GameObject*>(selectedObj)[0];
 
     this->m_countLabel = CCLabelBMFont::create("Objects: 0", "bigFont.fnt");
